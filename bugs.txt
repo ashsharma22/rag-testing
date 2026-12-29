@@ -1,0 +1,19 @@
+BUG-101: Checkout test fails with ElementClickInterceptedException.
+Root cause: loading spinner covers the Pay button.
+Fix: wait until the spinner disappears.
+
+BUG-102: Login test fails with NoSuchElementException.
+Root cause: developer changed the id of the username field.
+Fix: use the data-testid locator.
+
+BUG-103: Search test fails with StaleElementReferenceException.
+Root cause: results list reloads after the filter is applied.
+Fix: find the element again after the reload.
+
+BUG-104: Create order API test returns 401.
+Root cause: access token expired during the long regression run.
+Fix: refresh the token before each test class.
+
+BUG-105: Invoice download test fails with TimeoutException.
+Root cause: PDF takes 40 seconds to generate in the QA environment.
+Fix: poll the download folder for up to 60 seconds.
